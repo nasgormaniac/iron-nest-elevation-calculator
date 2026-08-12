@@ -18,7 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Hitung charge minimum yang dibutuhkan untuk sebuah distance
   function autoChargeFromDistance(distance) {
     if (isNaN(distance) || distance <= 0) return 1;
+
     const needed = Math.ceil(distance / KM_PER_CHARGE);
+
     return Math.min(Math.max(needed, 1), MAX_CHARGE);
   }
 
@@ -42,8 +44,10 @@ document.addEventListener('DOMContentLoaded', () => {
       setDistanceError(`Distance tidak boleh lebih dari ${MAX_DISTANCE_LIMIT} km`);
     } else {
       clearDistanceError();
+
       if (!chargeManuallySet) {
         const suggested = autoChargeFromDistance(distance);
+
         chargeSelect.value = String(suggested);
         updateChargeHint(distance, suggested);
       }
@@ -58,23 +62,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateChargeHint(distance, suggested) {
     if (isNaN(distance) || distance <= 0) {
-      chargeHint.textContent = 'Auto terpilih berdasarkan distance';
+      chargeHint.textContent = 'Automatically selected by distance';
       return;
     }
-    chargeHint.textContent = `Auto terpilih: charge ${suggested} (max ${suggested * KM_PER_CHARGE} km)`;
+
+    chargeHint.textContent =
+      `Selected: ${suggested} charge (${suggested * KM_PER_CHARGE} km max)`;
   }
 
   function resetForm() {
+    console.log("RESET CLICKED");
     form.reset();
+
     chargeManuallySet = false;
+
     clearDistanceError();
+
     distanceHint.textContent = `Maksimal ${MAX_DISTANCE_LIMIT} km`;
+
     chargeSelect.value = '1';
+
     chargeHint.textContent = 'Auto terpilih berdasarkan distance';
+
     resultValue.textContent = '—';
     resultValue.classList.add('no-unit');
+
     resultMeta.textContent = 'Isi distance untuk mulai menghitung';
+
     resultBox.classList.remove('active');
+
+    // Hilangkan seluruh kotak result
+    resultBox.style.display = 'none';
+
     distanceInput.focus();
   }
 
@@ -83,23 +102,37 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
+    // Tampilkan kembali result ketika melakukan perhitungan
+    resultBox.style.display = '';
+
     const distance = parseFloat(distanceInput.value);
     const charge = parseInt(chargeSelect.value, 10);
 
     if (isNaN(distance) || distance <= 0) {
       resultValue.textContent = '—';
       resultValue.classList.add('no-unit');
-      resultMeta.textContent = 'Masukkan distance yang valid terlebih dahulu';
+
+      resultMeta.textContent =
+        'Masukkan distance yang valid terlebih dahulu';
+
       resultBox.classList.remove('active');
+
       return;
     }
 
     if (distance > MAX_DISTANCE_LIMIT) {
-      setDistanceError(`Distance tidak boleh lebih dari ${MAX_DISTANCE_LIMIT} km`);
+      setDistanceError(
+        `Distance tidak boleh lebih dari ${MAX_DISTANCE_LIMIT} km`
+      );
+
       resultValue.textContent = '—';
       resultValue.classList.add('no-unit');
-      resultMeta.textContent = `Distance melebihi batas maksimal ${MAX_DISTANCE_LIMIT} km`;
+
+      resultMeta.textContent =
+        `Distance melebihi batas maksimal ${MAX_DISTANCE_LIMIT} km`;
+
       resultBox.classList.remove('active');
+
       return;
     }
 
@@ -108,7 +141,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     resultValue.textContent = elevation.toFixed(2);
     resultValue.classList.remove('no-unit');
-    resultMeta.textContent = `Distance ${distance} km · Charge ${charge} · Max ${maxDistance} km`;
+
+    resultMeta.textContent =
+      `Distance ${distance} km · Charge ${charge} · Max ${maxDistance} km`;
+
     resultBox.classList.add('active');
   });
 });
