@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     chargeSelect.value = '1';
 
-    chargeHint.textContent = 'Auto terpilih berdasarkan distance';
+    chargeHint.textContent = 'Automatically selected by distance';
 
     resultValue.textContent = '—';
     resultValue.classList.add('no-unit');
