@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Iron Nest — Elevation Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+    <header class="header">
+      <div class="header-badge">IRON NEST</div>
+      <h1>Elevation Calculator</h1>
+      <p class="subtitle">Hitung elevasi berdasarkan jarak &amp; charge</p>
+    </header>
+
+    <main class="card">
+      <form id="calc-form">
+        <div class="field">
+          <label for="distance">Distance <span class="unit">(km)</span></label>
+          <input
+            type="number"
+            id="distance"
+            name="distance"
+            placeholder="Contoh: 7.72"
+            step="0.01"
+            min="0"
+            max="30"
+            inputmode="decimal"
+            required
+          >
+          <p class="hint" id="distance-hint">Maksimal 30 km</p>
+        </div>
+
+        <div class="field">
+          <label for="charge">Charge</label>
+          <select id="charge" name="charge">
+            <option value="1">1 Charge (max 5 km)</option>
+            <option value="2">2 Charge (max 10 km)</option>
+            <option value="3">3 Charge (max 15 km)</option>
+            <option value="4">4 Charge (max 20 km)</option>
+            <option value="5">5 Charge (max 25 km)</option>
+            <option value="6">6 Charge (max 30 km)</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Hitung Elevasi</button>
+          <button type="button" class="btn-reset" id="btn-reset" title="Reset form">↻</button>
+        </div>
+      </form>
+
+      <div class="result" id="result">
+        <div class="result-label">Elevation</div>
+        <div class="result-value no-unit" id="result-value">—</div>
+        <div class="result-meta" id="result-meta">Isi distance untuk mulai menghitung</div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Rumus: Elevation = 60 × (Distance ÷ Max Distance)</p>
+    </footer>
+  </div>
+
+<script src="index.js"></script>
+</body>
+</html>
